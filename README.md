@@ -1,36 +1,8 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Project: Testing Better Auth with Prisma Sqlite in NextJS
 
-First, run the development server:
+* The first problem encontered is related to the version of node js required to be used together with Prisma. I had to use at least version 22. The problem is referenced here: [https://github.com/prisma/prisma/issues/25560](https://github.com/prisma/prisma/issues/25560).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* For installing better auth version 1.4.7 I had to choose between downgrading prisma version from 7 to 5.22.0 or installing using the `--legacy-peer-deps` flag. I chose the later. I had a AI orientation [here](https://www.google.com/search?q=While+resolving%3A+better-auth%401.4.7%0D%0Anpm+error+Found%3A+%40prisma%2Fclient%407.1.0%0D%0Anpm+error+node_modules%2F%40prisma%2Fclient%0D%0Anpm+error+++%40prisma%2Fclient%40%22%5E7.1.0%22+from+the+root+project%0D%0Anpm+error%0D%0Anpm+error+Could+not+resolve+dependency%3A%0D%0Anpm+error+peerOptional+%40prisma%2Fclient%40%22%5E5.22.0%22+from+better-auth%401.4.7%0D%0Anpm+error+node_modules%2Fbetter-auth%0D%0Anpm+error+++better-auth%40%22*%22+from+the+root+project%0D%0A&sca_esv=319781348538de1a&sxsrf=AE3TifPCWeUto6KtNJO0JwnVv5x8kzRqQA%3A1765753666270&ei=QkM_acaWELPK1sQP8oTQoA4&ved=0ahUKEwjGv6eAmb6RAxUzpZUCHXICFOQQ4dUDCBE&uact=5&oq=While+resolving%3A+better-auth%401.4.7%0D%0Anpm+error+Found%3A+%40prisma%2Fclient%407.1.0%0D%0Anpm+error+node_modules%2F%40prisma%2Fclient%0D%0Anpm+error+++%40prisma%2Fclient%40%22%5E7.1.0%22+from+the+root+project%0D%0Anpm+error%0D%0Anpm+error+Could+not+resolve+dependency%3A%0D%0Anpm+error+peerOptional+%40prisma%2Fclient%40%22%5E5.22.0%22+from+better-auth%401.4.7%0D%0Anpm+error+node_modules%2Fbetter-auth%0D%0Anpm+error+++better-auth%40%22*%22+from+the+root+project%0D%0A&gs_lp=Egxnd3Mtd2l6LXNlcnAi9wJXaGlsZSByZXNvbHZpbmc6IGJldHRlci1hdXRoQDEuNC43Cm5wbSBlcnJvciBGb3VuZDogQHByaXNtYS9jbGllbnRANy4xLjAKbnBtIGVycm9yIG5vZGVfbW9kdWxlcy9AcHJpc21hL2NsaWVudApucG0gZXJyb3IgICBAcHJpc21hL2NsaWVudEAiXjcuMS4wIiBmcm9tIHRoZSByb290IHByb2plY3QKbnBtIGVycm9yCm5wbSBlcnJvciBDb3VsZCBub3QgcmVzb2x2ZSBkZXBlbmRlbmN5OgpucG0gZXJyb3IgcGVlck9wdGlvbmFsIEBwcmlzbWEvY2xpZW50QCJeNS4yMi4wIiBmcm9tIGJldHRlci1hdXRoQDEuNC43Cm5wbSBlcnJvciBub2RlX21vZHVsZXMvYmV0dGVyLWF1dGgKbnBtIGVycm9yICAgYmV0dGVyLWF1dGhAIioiIGZyb20gdGhlIHJvb3QgcHJvamVjdAoyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyBxAjGCcY6gIyEBAuGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQEyEBAAGAMYtAIY6gIYjwHYAQFI9xFQ1wxY1wxwAngBkAEAmAEAoAEAqgEAuAEDyAEA-AEB-AECmAICoAJQqAIUwgIKEAAYsAMY1gQYR5gDMeIDBRIBMSBA8QWYbA6Fv87jp4gGAZAGCLoGBggBEAEYCpIHATKgBwCyBwC4BwDCBwU0LTEuMcgHRIAIAA&sclient=gws-wiz-serp), and here is a [link from the github page project](https://github.com/better-auth/better-auth/issues/6746#issuecomment-3650689067).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Further ahead I had a problem configuring prisma with PrismaClient function, and solved it following [this](https://github.com/prisma/prisma/issues/28670#issuecomment-3568295114).
