@@ -5,7 +5,7 @@ export default async function Home() {
 
 	const session = await getSession();
 
-	if (session && session.user) {
+	if (session) {
 		return (
 			<div>
 				Welcome {session.user.name}!
